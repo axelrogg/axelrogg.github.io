@@ -7,7 +7,7 @@ last_updated_at: 2024-12-28
 tags: [circuit-simulation, code]
 ---
 
-# Introduction
+## Introduction
 
 In the pursuit of building a circuit simulator from scratch, I came upon a
 technique called LU factorization to solve systems of linear equations. If it's
@@ -20,7 +20,7 @@ algorithms. Finally, you will find that these implementations are very *naïve*.
 The reason for all of this is that I just found out about LU factorization, so
 I haven't delved that deep into it--yet. Baby steps.
 
-# My Personal Motivation
+## My Personal Motivation
 
 A couple of months ago, I decided that I was going to build an electric circuit
 simulator. After trying an old circuit simulator called Micro-Cap for an
@@ -31,7 +31,7 @@ of PTSD towards it. Maybe someday I will return to that, but for now, I will
 only focus on electric circuits. As an electrical engineering student, it suits
 me better.
 
-# Systems of Linear Equations
+## Systems of Linear Equations
 
 A lot of things are involved in any circuit simulator, even the rudimentary
 ones.  There are many algorithms that perform different tasks, and a critical
@@ -47,7 +47,7 @@ deal. Many analysis techniques rely on  this. Engineers love simplicity (even
 artificial simplicity). Now that we know how important it is to solve these
 systems let's talk about the how.
 
-# LU Factorization
+## LU Factorization
 
 For those of us who have taken a basic Linear Algebra class, there are two main
 systematic ways to manually solve a system (Gaussian Elimination and Cramer's
@@ -120,7 +120,7 @@ We can summarize the entire process in three steps:
 2.  Forward substitution (solving the equation $L { \bf y } = { \bf b }$).
 3.  Backward substitution (solving the equation $U { \bf x } = { \bf y }$).
 
-# How to Factorize $A$?
+## How to Factorize $A$?
 There are a few ways to do this as far as I know, but the one we will cover
 here is Crout's algorithm (for no particular reason, other than the fact that I
 read about it first). The version of this algorithm I will explain assumes that
@@ -129,7 +129,7 @@ scope of this article because I want to keep it simple, but the TL;DR is that
 sometimes we need to rearrange the rows and/or columns of a matrix at a certain
 point to be able to find a solution.
 
-## Deriving Crout's algorithm
+### Deriving Crout's algorithm
 
 First let's see what the problem at hand looks like.
 
@@ -302,7 +302,7 @@ for (int k = 0; k < n; k++) {
 }
 ```
 
-# Forward Substitution
+## Forward Substitution
 
 As I mentioned earlier, the forward substitution process is concerned with
 solving the system $L { \bf y } = { \bf b }$, which looks like this:
@@ -377,7 +377,7 @@ for the current purpose.
 Now, on to the last step.
 
 
-# Backward substitution
+## Backward substitution
 
 Backward substitution is very similar to the previous algorithm. The system we
 need to solve is now $U {\bf x} = {\bf y}$. Remember that because we use
@@ -437,7 +437,7 @@ for (int j = n - 1; j > n; j--) {
 }
 ```
 
-# Conclusion
+## Conclusion
 
 This article was meant to condense all the ideas I've been dealing with for the
 past week. Najm's *Circuit Simulation* book has been an absolute treat to read
@@ -447,7 +447,7 @@ many of ideas behind their approach to solving problems, but it focuses more on
 implementations and less on being rigorous. That's the book I'm reading right
 now and where I found 99% of the information used here.
 
-# References
+## References
 
 1.  F. N. Najm, Circuit simulation. Hoboken, N.J.: Wiley, 2010.
 2.  D. C. Lay, S. R. Lay, and J. Mcdonald, Linear algebra and its applications.

@@ -1,47 +1,50 @@
 ---
-import BaseLayout from "./BaseLayout.astro"
+import BaseLayout from "./BaseLayout.astro";
 import { readableDate } from "../lib/utils/date.ts";
+
 const { frontmatter } = Astro.props;
+const createdAt = new Date(frontmatter.created_at);
+const updatedAt = new Date(frontmatter.last_updated_at);
+const tags: string[] = frontmatter.tags ?? [];
 ---
 
-<BaseLayout>
-    <h1 class="font-bold text-3xl text-center my-3">
-        {frontmatter.title}
-    </h1>
-    <p>
-        <span class="font-bold">Published: </span>
-        {readableDate(new Date(frontmatter.created_at))}
-    </p>
-    <p>
-        <span class="font-bold">Last edit: </span>
-        {readableDate(new Date(frontmatter.last_updated_at))}
-    </p>
-    <div class="flex flex-row space-x-4 my-3">
-        {frontmatter.tags.map((tag: any) =>
-            <p class="px-2 py-1 bg-violet-800 rounded-lg">
-                {tag}
+<BaseLayout title={frontmatter.title} description={frontmatter.description}>
+    <article>
+        <header class="mb-8">
+            <h1 class="my-3 text-center text-3xl font-bold">
+                {frontmatter.title}
+            </h1>
+            <p>
+                <span class="font-bold">Published: </span>
+                <time datetime={createdAt.toISOString()}>
+                    {readableDate(createdAt)}
+                </time>
             </p>
-        )}
-    </div>
-    <slot />
-    <div class="mt-10"/>
+            {
+                updatedAt.getTime() !== createdAt.getTime() && (
+                    <p>
+                        <span class="font-bold">Last edit: </span>
+                        <time datetime={updatedAt.toISOString()}>
+                            {readableDate(updatedAt)}
+                        </time>
+                    </p>
+                )
+            }
+            {
+                tags.length > 0 && (
+                    <ul class="my-3 flex flex-wrap gap-2">
+                        {tags.map((tag) => (
+                            <li class="rounded-lg bg-violet-800 px-2 py-1">
+                                {tag}
+                            </li>
+                        ))}
+                    </ul>
+                )
+            }
+        </header>
+        <div class="prose">
+            <slot />
+        </div>
+    </article>
+    <div class="mt-10"></div>
 </BaseLayout>
-
-<style is:inline>
-    .katex-display {
-        display: flex;
-        align-items: center;
-        overflow-x: auto;
-        max-width: 100%;
-        padding-bottom: 0.5rem;
-    }
-    
-    .katex-display > .katex {
-        flex-grow: 1;
-    }
-
-    .expressive-code {
-        margin-block: 0.5rem;
-
-    }
-</style>

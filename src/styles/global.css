@@ -1,1 +1,155 @@
 @import "tailwindcss";
+
+/*
+ * Styles for rendered markdown. Tailwind's preflight strips the browser's
+ * default styling from every element, so post content (which has no utility
+ * classes) gets its typography here.
+ */
+.prose {
+    line-height: 1.7;
+
+    & > * + * {
+        margin-top: 1.25em;
+    }
+
+    & h2,
+    & h3,
+    & h4 {
+        font-weight: 700;
+        line-height: 1.3;
+    }
+    & h2 {
+        font-size: 1.5rem;
+        margin-top: 2em;
+    }
+    & h3 {
+        font-size: 1.25rem;
+        margin-top: 1.6em;
+    }
+    & h4 {
+        font-size: 1.125rem;
+        margin-top: 1.4em;
+    }
+
+    & a {
+        color: var(--color-violet-400);
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+    }
+    & a:hover {
+        color: var(--color-violet-300);
+    }
+
+    & strong {
+        font-weight: 700;
+    }
+    & em {
+        font-style: italic;
+    }
+
+    & ul,
+    & ol {
+        padding-left: 1.5em;
+    }
+    & ul {
+        list-style: disc;
+    }
+    & ol {
+        list-style: decimal;
+    }
+    & li + li,
+    & li > ul,
+    & li > ol {
+        margin-top: 0.4em;
+    }
+
+    & blockquote {
+        border-left: 3px solid var(--color-violet-800);
+        padding-left: 1em;
+        color: var(--color-neutral-300);
+        font-style: italic;
+    }
+
+    & hr {
+        border-color: var(--color-neutral-700);
+        margin-block: 2.5em;
+    }
+
+    & img {
+        margin-inline: auto;
+    }
+
+    & table {
+        display: block;
+        overflow-x: auto;
+        border-collapse: collapse;
+    }
+    & th,
+    & td {
+        border: 1px solid var(--color-neutral-700);
+        padding: 0.35em 0.75em;
+    }
+    & th {
+        font-weight: 700;
+    }
+
+    /* Inline code only; fenced blocks are handled by Expressive Code. */
+    & :not(pre) > code {
+        background: var(--color-neutral-800);
+        border-radius: 0.25em;
+        padding: 0.1em 0.35em;
+        font-size: 0.9em;
+    }
+
+    /* Wide equations scroll instead of overflowing the page. */
+    & .katex-display {
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-block: 0.25em;
+    }
+
+    /*
+     * KaTeX pins equation numbers (\tag) with `position: absolute; right: 0`,
+     * i.e. to the right edge of the *visible* box. When an equation is wider
+     * than the screen the number then sits on top of it and scrolls with it.
+     * Instead, lay the line out as a flex row that is at least as wide as its
+     * content, with the number as the last item.
+     */
+    & .katex-display > .katex > .katex-html {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        min-width: max-content;
+    }
+    /*
+     * Sticky keeps the number pinned to the right edge of the visible area
+     * while a wide equation scrolls underneath it; once scrolled to the end it
+     * rests in its natural place right after the equation. The background
+     * hides the part of the equation passing under it, fading in across the
+     * left padding so the equation doesn't end in a hard edge. (At the end of
+     * the scroll that padding only covers the gap, so nothing is dimmed.)
+     */
+    & .katex-display > .katex > .katex-html > .tag {
+        position: sticky;
+        right: 0;
+        padding-left: 1.5em;
+        background: linear-gradient(
+            to right,
+            transparent,
+            var(--color-black) 1.25em
+        );
+    }
+    /*
+     * With a number, an empty spacer on the left and the number on the right
+     * share the free space equally, so the equation stays centred while
+     * there's room and the number never overlaps it when there isn't.
+     */
+    & .katex-display > .katex > .katex-html:has(> .tag)::before {
+        content: "";
+        flex: 1 1 0;
+    }
+    & .katex-display > .katex > .katex-html:has(> .tag) > .tag {
+        flex: 1 1 0;
+        text-align: right;
+    }
+}

@@ -1,46 +1,44 @@
 ---
 import "../styles/global.css";
+
+interface Props {
+    title?: string;
+    description?: string;
+}
+
+const SITE_TITLE = "axel's blog";
+const { title, description } = Astro.props;
+const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
 ---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="generator" content={Astro.generator} />
+        <title>{pageTitle}</title>
+        {description && <meta name="description" content={description} />}
+        <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
+        <!-- Math is rendered to HTML at build time by rehype-katex; only the
+             stylesheet is needed. Keep its version in step with `katex`. -->
         <link
             rel="stylesheet"
-            href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
-            integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib"
+            href="https://cdn.jsdelivr.net/npm/katex@0.16.19/dist/katex.min.css"
+            integrity="sha384-7lU0muIg/i1plk7MgygDUp3/bNRA65orrBub4/OSWHECgwEsY83HaS1x3bljA/XV"
             crossorigin="anonymous"
         />
-        <script
-            is:inline
-            defer
-            src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"
-            integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh"
-            crossorigin="anonymous">
-        </script>
-
-        <script
-            is:inline
-            defer
-            src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"
-            integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh"
-            crossorigin="anonymous"
-            onload="renderMathInElement(document.body);">
-        </script>
-
-        <!-- <link rel="icon" type="image/svg+xml" href="/favicon.svg" /> -->
-		<meta name="generator" content={Astro.generator} />
-		<title>axel's blog</title>
-	</head>
-	<body class="min-h-screen bg-black text-white">
-        <div class="mx-10 lg:mx-20 xl:mx-[15em]">
-            <h1 class="text-2xl text-center font-bold my-5">
-                <a href="/">axel's blog</a>
-            </h1>
-		    <slot />
+    </head>
+    <body class="min-h-screen bg-black text-white">
+        <div class="mx-auto max-w-[70ch] px-5">
+            <header class="my-5 text-center text-2xl font-bold">
+                <a href="/">{SITE_TITLE}</a>
+            </header>
+            <main>
+                <slot />
+            </main>
         </div>
-	</body>
+    </body>
 </html>
